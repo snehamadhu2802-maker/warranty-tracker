@@ -2,54 +2,59 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 function Products() {
-
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    fetch("https://warranty-tracker-d77s.onrender.com/products")
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Failed to fetch products");
+        }
 
-    fetch("http://localhost:3000/products")
-      .then((res) => res.json())
-      .then((data) => setProducts(data))
-      .catch((error) => console.error(error));
-
+        return res.json();
+      })
+      .then((data) => {
+        setProducts(data);
+        setLoading(false);
+      })
+      .catch((error) => {
+        console.error(error);
+        setLoading(false);
+      });
   }, []);
-
 
   // Warranty Status
   const getStatus = (product) => {
+    const expiryDate = new Date(product.purchaseDate);
 
-    const purchaseDate = new Date(product.purchaseDate);
-    const expiryDate = new Date(purchaseDate);
-
-    if (product.warrantyUnit === "Years") {
-
+    if (
+      product.warrantyUnit === "Year" ||
+      product.warrantyUnit === "Years"
+    ) {
       expiryDate.setFullYear(
         expiryDate.getFullYear() +
-        Number(product.warrantyPeriod)
+          Number(product.warrantyPeriod)
       );
-
     } else {
-
       expiryDate.setMonth(
         expiryDate.getMonth() +
-        Number(product.warrantyPeriod)
+          Number(product.warrantyPeriod)
       );
-
     }
 
     const today = new Date();
 
-    if (expiryDate < today) {
+    const daysLeft = Math.ceil(
+      (expiryDate - today) /
+        (1000 * 60 * 60 * 24)
+    );
+
+    if (daysLeft < 0) {
       return "Expired";
     }
-
-    const daysLeft =
-      Math.ceil(
-        (expiryDate - today) /
-        (1000 * 60 * 60 * 24)
-      );
 
     if (daysLeft <= 30) {
       return "Expiring Soon";
@@ -58,10 +63,8 @@ function Products() {
     return "Active";
   };
 
-
   // Delete Product
   const deleteProduct = async (id) => {
-
     const confirmDelete = window.confirm(
       "Are you sure you want to delete this product?"
     );
@@ -69,30 +72,29 @@ function Products() {
     if (!confirmDelete) return;
 
     try {
-
-      await fetch(
-        `http://localhost:3000/products/${id}`,
+      const response = await fetch(
+        `https://warranty-tracker-d77s.onrender.com/products/${id}`,
         {
-          method: "DELETE"
+          method: "DELETE",
         }
       );
 
-      setProducts(
-        products.filter(
+      if (!response.ok) {
+        throw new Error("Failed to delete product");
+      }
+
+      setProducts((prevProducts) =>
+        prevProducts.filter(
           (product) => product.id !== id
         )
       );
 
       alert("Product deleted successfully!");
-
     } catch (error) {
-
       console.error(error);
-
+      alert("Failed to delete product!");
     }
-
   };
-
 
   // Categories
   const categories = [
@@ -101,14 +103,12 @@ function Products() {
       products.map(
         (product) => product.category
       )
-    )
+    ),
   ];
 
-
-  // Search + Filter
+  // Filter Products
   const filteredProducts = products.filter(
     (product) => {
-
       const matchesSearch =
         product.name
           .toLowerCase()
@@ -124,91 +124,77 @@ function Products() {
         matchesSearch &&
         matchesCategory
       );
-
     }
   );
 
+  // Loading
+  if (loading) {
+    return (
+      <div className="container py-5 text-center">
+        <div
+          className="spinner-border text-dark"
+          role="status"
+        ></div>
+
+        <p className="text-muted mt-3">
+          Loading products...
+        </p>
+      </div>
+    );
+  }
 
   return (
-
     <div className="container py-5">
 
-
       {/* Header */}
-
       <div className="d-flex justify-content-between align-items-center mb-4">
-
-        {/* Title */}
 
         <div className="d-flex align-items-center">
 
           <div className="bg-dark text-white rounded-3 p-2 me-3">
-
             <i className="bi bi-box-seam"></i>
-
           </div>
 
           <div>
-
             <h1 className="fw-bold mb-1">
-
               Products
-
             </h1>
 
             <p className="text-muted mb-0">
-
               Manage all your products and warranty details.
-
             </p>
-
           </div>
 
         </div>
-
-
-        {/* Add Product Button */}
 
         <Link
           to="/add-product"
           className="btn btn-dark"
         >
-
           <i className="bi bi-plus-circle me-2"></i>
-
           Add Product
-
         </Link>
 
       </div>
 
-
-
       {/* Search & Filter */}
-
       <div className="card shadow-sm border-0 mb-4">
 
         <div className="card-body">
 
           <div className="row g-3">
 
-
             {/* Search */}
-
             <div className="col-md-8">
 
               <label className="form-label fw-semibold">
-
                 Search Product
-
               </label>
 
               <div className="input-group">
 
                 <span className="input-group-text">
-
                   <i className="bi bi-search"></i>
-
                 </span>
 
                 <input
@@ -225,16 +211,11 @@ function Products() {
 
             </div>
 
-
-
             {/* Category */}
-
             <div className="col-md-4">
 
               <label className="form-label fw-semibold">
-
                 Category
-
               </label>
 
               <select
@@ -244,22 +225,14 @@ function Products() {
                   setCategory(e.target.value)
                 }
               >
-
-                {categories.map(
-                  (item) => (
-
-                    <option
-                      key={item}
-                      value={item}
-                    >
-
-                      {item}
-
-                    </option>
-
-                  )
-                )}
-
+                {categories.map((item) => (
+                  <option
+                    key={item}
+                    value={item}
+                  >
+                    {item}
+                  </option>
+                ))}
               </select>
 
             </div>
@@ -270,240 +243,166 @@ function Products() {
 
       </div>
 
-
-
       {/* Product Count */}
-
       <div className="mb-3">
 
         <span className="text-muted">
-
           Showing{" "}
-
           <strong>
             {filteredProducts.length}
           </strong>{" "}
-
           products
-
         </span>
 
       </div>
 
-
-
-      {/* Product Cards */}
-
+      {/* Products Grid */}
       <div className="row g-4">
 
         {filteredProducts.length > 0 ? (
 
-          filteredProducts.map(
-            (product) => {
+          filteredProducts.map((product) => {
 
-              const status =
-                getStatus(product);
+            const status = getStatus(product);
 
+            return (
 
-              return (
+              <div
+                className="col-md-6 col-lg-4"
+                key={product.id}
+              >
 
-                <div
-                  className="col-md-6 col-lg-4"
-                  key={product.id}
-                >
+                <div className="card shadow-sm border-0 h-100">
 
-                  <div className="card shadow-sm border-0 h-100">
+                  {/* Product Image */}
+                  <div
+                    className="bg-light d-flex justify-content-center align-items-center"
+                    style={{
+                      height: "200px",
+                    }}
+                  >
 
+                    {product.image ? (
 
-                    {/* Product Image */}
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="img-fluid"
+                        style={{
+                          maxHeight: "100%",
+                          maxWidth: "100%",
+                          objectFit: "contain",
+                        }}
+                      />
 
-                    <div
-                      className="bg-light d-flex justify-content-center align-items-center"
-                      style={{
-                        height: "200px"
-                      }}
-                    >
+                    ) : (
 
-                      {product.image ? (
+                      <i className="bi bi-box-seam display-3 text-dark"></i>
 
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="img-fluid"
-                          style={{
-                            maxHeight: "100%",
-                            maxWidth: "100%",
-                            objectFit: "contain"
-                          }}
-                        />
+                    )}
 
-                      ) : (
+                  </div>
 
-                        <i className="bi bi-box-seam display-3 text-dark"></i>
+                  {/* Card Body */}
+                  <div className="card-body">
 
+                    {/* Category & Status */}
+                    <div className="d-flex justify-content-between mb-2">
+
+                      <span className="badge bg-secondary">
+                        {product.category}
+                      </span>
+
+                      {status === "Active" && (
+                        <span className="badge bg-success">
+                          Active
+                        </span>
+                      )}
+
+                      {status === "Expiring Soon" && (
+                        <span className="badge bg-warning text-dark">
+                          Expiring Soon
+                        </span>
+                      )}
+
+                      {status === "Expired" && (
+                        <span className="badge bg-danger">
+                          Expired
+                        </span>
                       )}
 
                     </div>
 
-
-
-                    {/* Card Body */}
-
-                    <div className="card-body">
-
-
-                      {/* Category + Status */}
-
-                      <div className="d-flex justify-content-between mb-2">
-
-                        <span className="badge bg-secondary">
-
-                          {product.category}
-
-                        </span>
-
-
-                        {/* Status */}
-
-                        {status === "Active" && (
-
-                          <span className="badge bg-success">
-
-                            Active
-
-                          </span>
-
-                        )}
-
-                        {status === "Expiring Soon" && (
-
-                          <span className="badge bg-warning text-dark">
-
-                            Expiring Soon
-
-                          </span>
-
-                        )}
-
-                        {status === "Expired" && (
-
-                          <span className="badge bg-danger">
-
-                            Expired
-
-                          </span>
-
-                        )}
-
-                      </div>
-
-
-
-                      {/* Product Name */}
-
-                      <h5 className="fw-bold">
-
-                        {product.name}
-
-                      </h5>
-
-
-
-                      {/* Purchase Date */}
-
-                      <p className="mb-1">
-
-                        <strong>
-                          Purchase Date:
-                        </strong>{" "}
-
-                        {product.purchaseDate}
-
-                      </p>
-
-
-
-                      {/* Warranty */}
-
-                      <p className="mb-1">
-
-                        <strong>
-                          Warranty:
-                        </strong>{" "}
-
-                        {product.warrantyPeriod}{" "}
-
-                        {product.warrantyUnit}
-
-                      </p>
-
-
-
-                      {/* Price */}
-
-                      <p className="mb-3">
-
-                        <strong>
-                          Price:
-                        </strong>{" "}
-
-                        ₹
-                        {Number(
-                          product.price || 0
-                        ).toLocaleString("en-IN")}
-
-                      </p>
-
-
-
-                      {/* Buttons */}
-
-                      <div className="d-flex gap-2">
-
-
-                        {/* View - Dark */}
-
-                        <Link
-                          to={`/products/${product.id}`}
-                          className="btn btn-dark flex-grow-1"
-                        >
-
-                          <i className="bi bi-eye me-1"></i>
-
-                          View
-
-                        </Link>
-
-
-                        {/* Edit */}
-
-                        <Link
-                          to={`/edit/${product.id}`}
-                          className="btn btn-outline-secondary"
-                        >
-
-                          <i className="bi bi-pencil"></i>
-
-                        </Link>
-
-
-                        {/* Delete */}
-
-                        <button
-                          className="btn btn-outline-danger"
-                          onClick={() =>
-                            deleteProduct(
-                              product.id
-                            )
-                          }
-                        >
-
-                          <i className="bi bi-trash"></i>
-
-                        </button>
-
-                      </div>
-
+                    {/* Product Name */}
+                    <h5 className="fw-bold">
+                      {product.name}
+                    </h5>
+
+                    {/* Purchase Date */}
+                    <p className="mb-1">
+
+                      <strong>
+                        Purchase Date:
+                      </strong>{" "}
+
+                      {new Date(
+                        product.purchaseDate
+                      ).toLocaleDateString("en-GB")}
+
+                    </p>
+
+                    {/* Warranty */}
+                    <p className="mb-1">
+
+                      <strong>
+                        Warranty:
+                      </strong>{" "}
+
+                      {product.warrantyPeriod}{" "}
+                      {product.warrantyUnit}
+
+                    </p>
+
+                    {/* Price */}
+                    <p className="mb-3">
+
+                      <strong>
+                        Price:
+                      </strong>{" "}
+
+                      ₹
+                      {Number(
+                        product.price || 0
+                      ).toLocaleString("en-IN")}
+
+                    </p>
+
+                    {/* Buttons */}
+                    <div className="d-flex gap-2">
+
+                      <Link
+                        to={`/products/${product.id}`}
+                        className="btn btn-dark flex-grow-1"
+                      >
+                        <i className="bi bi-eye me-1"></i>
+                        View
+                      </Link>
+
+                      <Link
+                        to={`/edit/${product.id}`}
+                        className="btn btn-outline-secondary"
+                      >
+                        <i className="bi bi-pencil"></i>
+                      </Link>
+
+                      <button
+                        className="btn btn-outline-danger"
+                        onClick={() =>
+                          deleteProduct(product.id)
+                        }
+                      >
+                        <i className="bi bi-trash"></i>
+                      </button>
 
                     </div>
 
@@ -511,11 +410,10 @@ function Products() {
 
                 </div>
 
-              );
+              </div>
 
-            }
-
-          )
+            );
+          })
 
         ) : (
 
@@ -528,15 +426,11 @@ function Products() {
                 <i className="bi bi-search display-4 text-muted"></i>
 
                 <h4 className="fw-bold mt-3">
-
                   No Products Found
-
                 </h4>
 
                 <p className="text-muted">
-
                   Try searching for another product.
-
                 </p>
 
               </div>
@@ -550,9 +444,7 @@ function Products() {
       </div>
 
     </div>
-
   );
-
 }
 
 export default Products;

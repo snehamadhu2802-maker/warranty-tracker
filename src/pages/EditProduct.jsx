@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 function EditProduct() {
-
   const { id } = useParams();
   const navigate = useNavigate();
+
+  const API_URL =
+    "https://warranty-tracker-d77s.onrender.com/products";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -14,27 +16,24 @@ function EditProduct() {
     warrantyUnit: "Years",
     price: "",
     image: "",
-    description: ""
+    description: "",
   });
 
   const [loading, setLoading] = useState(true);
   const [updating, setUpdating] = useState(false);
-
+  const [notFound, setNotFound] = useState(false);
 
   // Get existing product
   useEffect(() => {
-
-    fetch(`http://localhost:3000/products/${id}`)
-      .then((response) => {
+    const getProduct = async () => {
+      try {
+        const response = await fetch(`${API_URL}/${id}`);
 
         if (!response.ok) {
           throw new Error("Product not found");
         }
 
-        return response.json();
-
-      })
-      .then((product) => {
+        const product = await response.json();
 
         setFormData({
           name: product.name || "",
@@ -44,93 +43,70 @@ function EditProduct() {
           warrantyUnit: product.warrantyUnit || "Years",
           price: product.price || "",
           image: product.image || "",
-          description: product.description || ""
+          description: product.description || "",
         });
-
-        setLoading(false);
-
-      })
-      .catch((error) => {
-
+      } catch (error) {
         console.error(error);
+        setNotFound(true);
+      } finally {
         setLoading(false);
+      }
+    };
 
-      });
-
+    getProduct();
   }, [id]);
-
 
   // Handle input changes
   const handleChange = (e) => {
-
     const { name, value } = e.target;
 
     setFormData({
       ...formData,
-      [name]: value
+      [name]: value,
     });
-
   };
-
 
   // Update product
   const handleSubmit = async (e) => {
-
     e.preventDefault();
 
     setUpdating(true);
 
     try {
+      const response = await fetch(`${API_URL}/${id}`, {
+        method: "PUT",
 
-      const response = await fetch(
-        `http://localhost:3000/products/${id}`,
-        {
-          method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-          headers: {
-            "Content-Type": "application/json"
-          },
-
-          body: JSON.stringify({
-            ...formData,
-            warrantyPeriod: Number(formData.warrantyPeriod),
-            price: Number(formData.price)
-          })
-        }
-      );
-
+        body: JSON.stringify({
+          ...formData,
+          warrantyPeriod: Number(formData.warrantyPeriod),
+          price: Number(formData.price),
+        }),
+      });
 
       if (!response.ok) {
         throw new Error("Failed to update product");
       }
 
-
       alert("Product updated successfully!");
 
       navigate("/products");
-
     } catch (error) {
-
       console.error(error);
 
-      alert("Failed to update product.");
-
+      alert("Failed to update product. Please try again.");
     } finally {
-
       setUpdating(false);
-
     }
-
   };
-
 
   // Loading
   if (loading) {
-
     return (
-
       <div className="container py-5 text-center">
-
         <div
           className="spinner-border text-primary"
           role="status"
@@ -139,18 +115,31 @@ function EditProduct() {
         <p className="text-muted mt-3">
           Loading product...
         </p>
-
       </div>
-
     );
-
   }
 
+  // Product Not Found
+  if (notFound) {
+    return (
+      <div className="container py-5">
+        <div className="alert alert-danger">
+          Product not found.
+        </div>
+
+        <button
+          className="btn btn-primary"
+          onClick={() => navigate("/products")}
+        >
+          <i className="bi bi-arrow-left me-2"></i>
+          Back to Products
+        </button>
+      </div>
+    );
+  }
 
   return (
-
     <div className="container py-5">
-
 
       {/* Back Button */}
       <button
@@ -158,44 +147,31 @@ function EditProduct() {
         className="btn btn-outline-secondary mb-4"
         onClick={() => navigate("/products")}
       >
-
         <i className="bi bi-arrow-left me-2"></i>
         Back to Products
-
       </button>
-
 
       {/* Header */}
       <div className="mb-4">
-
         <h1 className="fw-bold">
-
           <i className="bi bi-pencil-square text-primary me-2"></i>
-
           Edit Product
-
         </h1>
 
         <p className="text-muted">
           Update product and warranty information.
         </p>
-
       </div>
-
 
       {/* Form */}
       <div className="card shadow-sm border-0">
-
         <div className="card-body p-4 p-md-5">
 
           <form onSubmit={handleSubmit}>
-
             <div className="row g-4">
-
 
               {/* Product Name */}
               <div className="col-md-6">
-
                 <label className="form-label fw-semibold">
                   Product Name
                 </label>
@@ -208,13 +184,10 @@ function EditProduct() {
                   onChange={handleChange}
                   required
                 />
-
               </div>
-
 
               {/* Category */}
               <div className="col-md-6">
-
                 <label className="form-label fw-semibold">
                   Category
                 </label>
@@ -226,7 +199,6 @@ function EditProduct() {
                   onChange={handleChange}
                   required
                 >
-
                   <option value="">
                     Select category
                   </option>
@@ -258,15 +230,11 @@ function EditProduct() {
                   <option value="Other">
                     Other
                   </option>
-
                 </select>
-
               </div>
-
 
               {/* Purchase Date */}
               <div className="col-md-6">
-
                 <label className="form-label fw-semibold">
                   Purchase Date
                 </label>
@@ -279,19 +247,15 @@ function EditProduct() {
                   onChange={handleChange}
                   required
                 />
-
               </div>
-
 
               {/* Warranty */}
               <div className="col-md-6">
-
                 <label className="form-label fw-semibold">
                   Warranty Period
                 </label>
 
                 <div className="input-group">
-
                   <input
                     type="number"
                     className="form-control"
@@ -308,7 +272,6 @@ function EditProduct() {
                     value={formData.warrantyUnit}
                     onChange={handleChange}
                   >
-
                     <option value="Years">
                       Years
                     </option>
@@ -316,23 +279,17 @@ function EditProduct() {
                     <option value="Months">
                       Months
                     </option>
-
                   </select>
-
                 </div>
-
               </div>
-
 
               {/* Purchase Price */}
               <div className="col-md-6">
-
                 <label className="form-label fw-semibold">
                   Purchase Price
                 </label>
 
                 <div className="input-group">
-
                   <span className="input-group-text">
                     ₹
                   </span>
@@ -346,21 +303,16 @@ function EditProduct() {
                     min="0"
                     required
                   />
-
                 </div>
-
               </div>
 
-
-              {/* Product Image Link */}
+              {/* Product Image */}
               <div className="col-md-6">
-
                 <label className="form-label fw-semibold">
-                  Product Image Link
+                  Product Image URL
                 </label>
 
                 <div className="input-group">
-
                   <span className="input-group-text">
                     <i className="bi bi-image"></i>
                   </span>
@@ -371,23 +323,14 @@ function EditProduct() {
                     name="image"
                     value={formData.image}
                     onChange={handleChange}
-                    placeholder="https://example.com/product-image.jpg"
+                    placeholder="Paste product image URL"
                   />
-
                 </div>
-
-                <small className="text-muted">
-                  Paste the image URL here.
-                </small>
-
               </div>
-
 
               {/* Image Preview */}
               {formData.image && (
-
                 <div className="col-12">
-
                   <div className="border rounded p-3 text-center">
 
                     <p className="fw-semibold mb-3">
@@ -400,20 +343,19 @@ function EditProduct() {
                       className="img-fluid rounded"
                       style={{
                         maxHeight: "200px",
-                        objectFit: "contain"
+                        objectFit: "contain",
+                      }}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
                       }}
                     />
 
                   </div>
-
                 </div>
-
               )}
-
 
               {/* Description */}
               <div className="col-12">
-
                 <label className="form-label fw-semibold">
                   Description
                 </label>
@@ -424,68 +366,53 @@ function EditProduct() {
                   value={formData.description}
                   onChange={handleChange}
                   rows="4"
+                  placeholder="Enter product description"
                 ></textarea>
-
               </div>
-
 
               {/* Buttons */}
               <div className="col-12">
-
                 <hr />
 
-                <div className="d-flex gap-2">
+                <div className="d-flex gap-2 flex-wrap">
 
                   <button
                     type="submit"
                     className="btn btn-primary"
                     disabled={updating}
                   >
-
                     {updating ? (
-
                       <>
                         <span className="spinner-border spinner-border-sm me-2"></span>
                         Updating...
                       </>
-
                     ) : (
-
                       <>
                         <i className="bi bi-check-circle me-2"></i>
                         Update Product
                       </>
-
                     )}
-
                   </button>
-
 
                   <button
                     type="button"
                     className="btn btn-outline-secondary"
                     onClick={() => navigate("/products")}
+                    disabled={updating}
                   >
-
                     <i className="bi bi-x-circle me-2"></i>
                     Cancel
-
                   </button>
 
                 </div>
-
               </div>
 
             </div>
-
           </form>
 
         </div>
-
       </div>
-
     </div>
-
   );
 }
 

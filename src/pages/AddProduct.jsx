@@ -19,7 +19,6 @@ function AddProduct() {
   const [loading, setLoading] = useState(false);
 
 
-  // Handle input changes
   const handleChange = (e) => {
 
     const { name, value } = e.target;
@@ -32,7 +31,6 @@ function AddProduct() {
   };
 
 
-  // Submit form
   const handleSubmit = async (e) => {
 
     e.preventDefault();
@@ -42,7 +40,7 @@ function AddProduct() {
     try {
 
       const response = await fetch(
-        "http://localhost:3000/products",
+        "https://warranty-tracker-d77s.onrender.com/products",
         {
           method: "POST",
 
@@ -77,7 +75,6 @@ function AddProduct() {
         "Failed to add product. Please try again."
       );
 
-
     } finally {
 
       setLoading(false);
@@ -87,7 +84,6 @@ function AddProduct() {
   };
 
 
-  // Reset form
   const handleReset = () => {
 
     setFormData({
@@ -108,9 +104,6 @@ function AddProduct() {
 
     <div className="container-fluid py-5 px-4 px-md-5">
 
-
-      {/* Page Header */}
-
       <div className="mb-4">
 
         <h1 className="fw-bold">
@@ -122,16 +115,11 @@ function AddProduct() {
         </h1>
 
         <p className="text-muted">
-
           Add a new product and its warranty information.
-
         </p>
 
       </div>
 
-
-
-      {/* Form Card */}
 
       <div className="card shadow-sm border-0">
 
@@ -141,15 +129,10 @@ function AddProduct() {
 
             <div className="row g-4">
 
-
-              {/* Product Name */}
-
               <div className="col-md-6">
 
                 <label className="form-label fw-semibold">
-
                   Product Name
-
                 </label>
 
                 <input
@@ -165,15 +148,10 @@ function AddProduct() {
               </div>
 
 
-
-              {/* Category */}
-
               <div className="col-md-6">
 
                 <label className="form-label fw-semibold">
-
                   Category
-
                 </label>
 
                 <select
@@ -184,52 +162,24 @@ function AddProduct() {
                   required
                 >
 
-                  <option value="">
-                    Select category
-                  </option>
-
-                  <option value="Laptop">
-                    Laptop
-                  </option>
-
-                  <option value="Mobile">
-                    Mobile
-                  </option>
-
-                  <option value="TV">
-                    TV
-                  </option>
-
-                  <option value="Refrigerator">
-                    Refrigerator
-                  </option>
-
-                  <option value="Washing Machine">
-                    Washing Machine
-                  </option>
-
-                  <option value="Electronics">
-                    Electronics
-                  </option>
-
-                  <option value="Other">
-                    Other
-                  </option>
+                  <option value="">Select category</option>
+                  <option value="Laptop">Laptop</option>
+                  <option value="Mobile">Mobile</option>
+                  <option value="TV">TV</option>
+                  <option value="Refrigerator">Refrigerator</option>
+                  <option value="Washing Machine">Washing Machine</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Other">Other</option>
 
                 </select>
 
               </div>
 
 
-
-              {/* Purchase Date */}
-
               <div className="col-md-6">
 
                 <label className="form-label fw-semibold">
-
                   Purchase Date
-
                 </label>
 
                 <input
@@ -244,15 +194,10 @@ function AddProduct() {
               </div>
 
 
-
-              {/* Warranty */}
-
               <div className="col-md-6">
 
                 <label className="form-label fw-semibold">
-
                   Warranty Period
-
                 </label>
 
                 <div className="input-group">
@@ -275,13 +220,8 @@ function AddProduct() {
                     onChange={handleChange}
                   >
 
-                    <option value="Years">
-                      Years
-                    </option>
-
-                    <option value="Months">
-                      Months
-                    </option>
+                    <option value="Years">Years</option>
+                    <option value="Months">Months</option>
 
                   </select>
 
@@ -290,22 +230,15 @@ function AddProduct() {
               </div>
 
 
-
-              {/* Price */}
-
               <div className="col-md-6">
 
                 <label className="form-label fw-semibold">
-
                   Purchase Price
-
                 </label>
 
                 <div className="input-group">
 
-                  <span className="input-group-text">
-                    ₹
-                  </span>
+                  <span className="input-group-text">₹</span>
 
                   <input
                     type="number"
@@ -323,15 +256,10 @@ function AddProduct() {
               </div>
 
 
-
-              {/* Description */}
-
               <div className="col-12">
 
                 <label className="form-label fw-semibold">
-
                   Description
-
                 </label>
 
                 <textarea
@@ -346,23 +274,16 @@ function AddProduct() {
               </div>
 
 
-
-              {/* Product Image URL */}
-
               <div className="col-12">
 
                 <label className="form-label fw-semibold">
-
                   Product Image URL
-
                 </label>
 
                 <div className="input-group">
 
                   <span className="input-group-text">
-
                     <i className="bi bi-image"></i>
-
                   </span>
 
                   <input
@@ -376,18 +297,8 @@ function AddProduct() {
 
                 </div>
 
-                <div className="form-text">
-
-                  Copy the image address from your browser
-                  and paste it here.
-
-                </div>
-
               </div>
 
-
-
-              {/* Image Preview */}
 
               {formData.image && (
 
@@ -398,13 +309,8 @@ function AddProduct() {
                     <div className="card-body">
 
                       <h6 className="fw-semibold mb-3">
-
-                        <i className="bi bi-eye me-2"></i>
-
                         Image Preview
-
                       </h6>
-
 
                       <div className="text-center">
 
@@ -433,17 +339,11 @@ function AddProduct() {
               )}
 
 
-
-              {/* Buttons */}
-
               <div className="col-12">
 
                 <hr />
 
                 <div className="d-flex gap-2 flex-wrap">
-
-
-                  {/* Add Product */}
 
                   <button
                     type="submit"
@@ -451,35 +351,10 @@ function AddProduct() {
                     disabled={loading}
                   >
 
-                    {loading ? (
-
-                      <>
-
-                        <span
-                          className="spinner-border spinner-border-sm me-2"
-                        ></span>
-
-                        Adding...
-
-                      </>
-
-                    ) : (
-
-                      <>
-
-                        <i className="bi bi-plus-circle me-2"></i>
-
-                        Add Product
-
-                      </>
-
-                    )}
+                    {loading ? "Adding..." : "Add Product"}
 
                   </button>
 
-
-
-                  {/* Reset */}
 
                   <button
                     type="button"
@@ -487,16 +362,9 @@ function AddProduct() {
                     onClick={handleReset}
                     disabled={loading}
                   >
-
-                    <i className="bi bi-arrow-counterclockwise me-2"></i>
-
                     Reset
-
                   </button>
 
-
-
-                  {/* Cancel */}
 
                   <button
                     type="button"
@@ -504,17 +372,12 @@ function AddProduct() {
                     onClick={() => navigate("/products")}
                     disabled={loading}
                   >
-
-                    <i className="bi bi-x-circle me-2"></i>
-
                     Cancel
-
                   </button>
 
                 </div>
 
               </div>
-
 
             </div>
 

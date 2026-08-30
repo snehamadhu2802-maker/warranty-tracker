@@ -1,17 +1,31 @@
-function StatusBadge({ purchaseDate, warrantyPeriod, warrantyUnit }) {
-
+function StatusBadge({
+  purchaseDate,
+  warrantyPeriod,
+  warrantyUnit,
+}) {
   const purchase = new Date(purchaseDate);
   const expiry = new Date(purchase);
 
-  if (warrantyUnit === "Years") {
-    expiry.setFullYear( expiry.getFullYear() + warrantyPeriod);
+  if (
+    warrantyUnit === "Year" ||
+    warrantyUnit === "Years"
+  ) {
+    expiry.setFullYear(
+      expiry.getFullYear() + Number(warrantyPeriod)
+    );
   } else {
-    expiry.setMonth(expiry.getMonth() + warrantyPeriod);
+    expiry.setMonth(
+      expiry.getMonth() + Number(warrantyPeriod)
+    );
   }
 
   const today = new Date();
+
   const timeDifference = expiry - today;
-  const daysRemaining = Math.ceil(timeDifference / (1000 * 60 * 60 * 24) );
+
+  const daysRemaining = Math.ceil(
+    timeDifference / (1000 * 60 * 60 * 24)
+  );
 
   let status;
   let badgeClass;
@@ -19,12 +33,10 @@ function StatusBadge({ purchaseDate, warrantyPeriod, warrantyUnit }) {
   if (daysRemaining < 0) {
     status = "Expired";
     badgeClass = "bg-danger";
-  } 
-  else if (daysRemaining <= 30) {
+  } else if (daysRemaining <= 30) {
     status = "Expiring Soon";
     badgeClass = "bg-warning text-dark";
-  } 
-  else {
+  } else {
     status = "Active";
     badgeClass = "bg-success";
   }
