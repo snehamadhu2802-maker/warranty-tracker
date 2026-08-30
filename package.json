@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "server": "json-server --watch db.json --port 3000",
-    "start": "json-server --watch db.json --port $PORT"
+    "start": "json-server --watch db.json --port $PORT --host 0.0.0.0"  
   },
   "dependencies": {
     "bootstrap": "^5.3.8",
