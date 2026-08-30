@@ -1,0 +1,104 @@
+{
+  "products": [
+    {
+      "name": "HP Laptop",
+      "category": "Laptop",
+      "purchaseDate": "2026-01-10",
+      "warrantyPeriod": 3,
+      "warrantyUnit": "Years",
+      "price": 65000,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIyWeLGv0PA2wQzif0lfot3W35uoJcblLimP64QvOoFw&s=10",
+      "description": "HP laptop purchased for personal and professional use.",
+      "id": "1"
+    },
+    {
+      "name": "Samsung Refrigerator",
+      "category": "Refrigerator",
+      "purchaseDate": "2025-03-05",
+      "warrantyPeriod": 1,
+      "warrantyUnit": "Year",
+      "price": 45000,
+      "image": "data:image/webp;base64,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",
+      "description": "Samsung double-door refrigerator.",
+      "id": "2"
+    },
+    {
+      "name": "iPhone 15",
+      "category": "Mobile",
+      "purchaseDate": "2025-08-20",
+      "warrantyPeriod": 2,
+      "warrantyUnit": "Years",
+      "price": 70000,
+      "image": "data:image/webp;base64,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",
+      "description": "Apple iPhone 15 smartphone.",
+      "id": "3"
+    },
+    {
+      "name": "Samsung Smart TV",
+      "category": "TV",
+      "purchaseDate": "2025-02-15",
+      "warrantyPeriod": 1,
+      "warrantyUnit": "Year",
+      "price": 55000,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7UYv9zI9FEw3MAe-Z-TH7_5H_9VFc5o64msuuLXT13A&s=10",
+      "description": "Samsung 55-inch Smart TV.",
+      "id": "4"
+    },
+    {
+      "name": "Sony Headphones",
+      "category": "Electronics",
+      "purchaseDate": "2026-06-15",
+      "warrantyPeriod": 1,
+      "warrantyUnit": "Year",
+      "price": 12000,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTVHZyOM79knk6NZAQLSAeZI1m8iPZ3ACNs8RtVZ1KD1w&s=10",
+      "description": "Sony wireless noise-cancelling headphones.",
+      "id": "5"
+    },
+    {
+      "name": "LG Washing Machine",
+      "category": "Washing Machine",
+      "purchaseDate": "2024-11-10",
+      "warrantyPeriod": 2,
+      "warrantyUnit": "Years",
+      "price": 38000,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThzMrJXAoDlsvf_dBz7UX-kemdFdG65jUhrV_GuICgwQ&s=10",
+      "description": "LG fully automatic washing machine.",
+      "id": "6"
+    },
+    {
+      "name": "Canon EOS Camera",
+      "category": "Electronics",
+      "purchaseDate": "2025-06-20",
+      "warrantyPeriod": 2,
+      "warrantyUnit": "Years",
+      "price": 68000,
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFJWLF244YJIUxgRBeM4sRDM1cj9lvzua_GCuIFLfDxw&s=10",
+      "description": "Canon EOS camera purchased for photography and capturing high-quality videos.",
+      "id": "iEhwHFbs3zo"
+    },
+    {
+      "name": "Samsung Galaxy S26",
+      "category": "Mobile",
+      "purchaseDate": "2024-09-04",
+      "warrantyPeriod": 2,
+      "warrantyUnit": "Years",
+      "price": 72000,
+      "description": "Samsung Galaxy smartphone purchased for daily communication, photography and work.",
+      "image": "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAGpgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAwQAAANwAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAIAAgAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAGrm1kYXQSAAoKGB3wNtggQEDQgDKVDRIAAooooUDYwgFc0fTYKvnA5YJ/+CIITDI4pyLZe6cKip9T0Ug+6ZrVIvqjeXfKxYCvNA8disY4yuyPSdPcQg9soINPN4q0rfMucq3U0792ztXAzskFy1uKI3FT38gFYJTBEPZ8NCDduduPpE8TZ7IFwXy8VL5BUhH54GC9HU5e5DAm3fP7RvDir2RCYfRWoCrKwNgctVZeYIa5OD6NSUe/CuwTxX2L7EeTX9JSuN7Zg8NAiOftKhHj/qBFvtNrjXMkJP7qQjroIhgTQQGRPkUrlvDwWrMwL/0S820DAL9qRQrHKxYvMnIebBpRM85afKoPh5qwHUCK8f6zgOsqev6xGdrEpeR80q46/U0IGM4v/BsZjcIxVf7gy2jFeoHMfCuAEqOimeVCQhUbrJIAOvnhf4fR61mZQHvEHulVZbmGaJDKCejjFNpG3m9CnG0/M7Cxy6DpStj7racGp9lLcYazCz6bPoOhP5sapBTSnXadoJPGLc/gcSXhSHZs+sP/3tDTq74Qprz48nIbnMVliB+YZZkCM008VH376qlxre7xmiuG10rUjmOSuAav3eSZs8xDAK6YyrbHbMuoFqRGb/QSq0kCIwO8UIMsXHqTum9K5OIid2tzqKSspE7Gr1Tghi7StSndVvPIDK3qczqgaqR7/KvKcVk1upUhPGb/VdBWPslFjQDfxqzYAP3jQVHVeYGFQttP05k12KtlvUx5OiXFdf9+rhODkAcD4rE+6s7BIz6WkZoZeMqnRQ8H54MKaZjNv6xa1BBPPQCRKJyMGlG/gO3Wvtz65OhTruoLxPq1uaR9XlW4yDQ5WdSZ0DMlbNHe8bbu81XF1bTEDQSBic4cham4YekUkC5t9MH+Oi+/c/yTPK5ZF0UaH/eKy2pBXR7FmvPgHhItVwSCESxjyeJezruiTGH15QShHUvGgRBV+K0Ill706NE/N8rF5WB1KG5Ve+klHxEj1anwuZ6K9xaqDdgeh1vGfuvkcB2qy8AGXh8LY7Seq8zM+ly7Eu4igl0cnIYL98nArXhyDvOdFxUEnL/jZSJ6iDm1BL9rYkEzMLZd5R4/dWLLHJd1MwUJ4pud7GWklC7p70iIFX2HPhZvbOmQ3bKqaICHbEyEbc7z4eBhr1yxdkrS9KmXJf8hcAukbSprFf7xzweZeBtAZ9k/+71+UKQWrg0S/29B6GTzsXxEvqZEuvZOoJK3nUDa4CuA+iMz1mpq+1X3gMu9SWyzd/5LUBKRYp3W9yk+dJrTO2sJ4/lmUHWJGvD/7fk0rvCZaGKpJoBboHdRGiH0lJjR5sDVort8NJO3pq8bNkSD8lHloEIeWBuObuhgRAwqi98UKl0TemAycEe7zKvlOQzZXt0ubBGPLFnknapHvERdnXRH3nb9TWNYatkHMlzHpykdILcKdoGclAmNttogSbVtHXvHWet/YEE8u8DHeVHs51EkUZk2CFcFe+xeVywQN6RrZBXUEd7jq7Ot1CukKxf7TZunNl3Q6BvJpC+qL4xKJbuQN+AanvDBWoS237tlyu4gDaiQEQotWWl14I0UnlPEvwxS4aqZtvQd9zIXL5qMfKBrWrOggiwi2ucmagQBI8P+J9bSqKmsvYi70LytEujhL3mrH+v5uQDZGusYiJPnd2VgIyBOxTLnL/GiPENCsDkiOYbD936G5JJ6T0dS/q+eo2biGALxNbXmtdgmdDOhmQoQpPwEf15nuaDExyFNN+ViKszjWN7EJqFeTTyEEvUSLc6YPdNylQVFVIRhl+nj/al6vzgVn8zhkCJkdWFeuZdyEE4TEwj+2joyK7OlIVqjtYDPsAVtz+O07lIF37UpoQmx74JsIuySci1TWylTmF1Al2uTe2hNEXQVYPaPUsOKP79r7aTjMLqqjsJm/WRoNMKFeiQDQFgzGv9heGYDYtyHk/oitR+AqExWUN3755/VnZ5VJKVe0syHdwDwqYShcuuRna9Aw/H95ARWouNhmGknDr8f08qN0YH/OFv6Q0i8xO29O0XMjuuCrw+cH8M2baJ6vZ/6ySAafb1PJuYR7BPTC7tosa7nxFUYvWDdZssw/LJ1Q4ZEbSSEkD1LprJVKWrheZhSc5g6YkNqZy5p3leFlERregbPo0NbdXYjBpMsFRN7Q+Nx/wHuVNXo7udCuEJa8LniCNp8riLDTOFFkt7YmfdjKKzB9NqXQwyc4RFTD3lrMWGypDmdGbQ9FqFHHy92Q7Blj6WP2DZrrnKznsaPDj3O",
+      "id": "-wFR0DTP8wY"
+    },
+    {
+      "name": "LG Microwave Oven",
+      "category": "Electronics",
+      "purchaseDate": "2025-02-04",
+      "warrantyPeriod": 2,
+      "warrantyUnit": "Years",
+      "price": 14484,
+      "description": "LG microwave oven purchased for quick and convenient cooking at home.",
+      "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTScL5sEQmsnL68Dhl4KIaC4hTA9AOEhiQq1u2Qa49v6w&s",
+      "id": "m1hQIVkH-EE"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

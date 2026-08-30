@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "name": "HP Laptop",
+    "category": "Laptop",
+    "purchaseDate": "2026-01-10",
+    "warrantyPeriod": 2,
+    "warrantyUnit": "Years",
+    "price": 65000,
+    "description": "HP laptop purchased for personal and professional use."
+  },
+  {
+    "id": 2,
+    "name": "Samsung Refrigerator",
+    "category": "Refrigerator",
+    "purchaseDate": "2025-03-05",
+    "warrantyPeriod": 1,
+    "warrantyUnit": "Year",
+    "price": 45000,
+    "description": "Samsung double-door refrigerator."
+  },
+  {
+    "id": 3,
+    "name": "iPhone 15",
+    "category": "Mobile",
+    "purchaseDate": "2025-08-20",
+    "warrantyPeriod": 2,
+    "warrantyUnit": "Years",
+    "price": 70000,
+    "description": "Apple iPhone 15 smartphone."
+  },
+  {
+    "id": 4,
+    "name": "Samsung Smart TV",
+    "category": "TV",
+    "purchaseDate": "2025-02-15",
+    "warrantyPeriod": 1,
+    "warrantyUnit": "Year",
+    "price": 55000,
+    "description": "Samsung 55-inch Smart TV."
+  },
+  {
+    "id": 5,
+    "name": "Sony Headphones",
+    "category": "Electronics",
+    "purchaseDate": "2026-06-15",
+    "warrantyPeriod": 1,
+    "warrantyUnit": "Year",
+    "price": 12000,
+    "description": "Sony wireless noise-cancelling headphones."
+  },
+  {
+    "id": 6,
+    "name": "LG Washing Machine",
+    "category": "Washing Machine",
+    "purchaseDate": "2024-11-10",
+    "warrantyPeriod": 2,
+    "warrantyUnit": "Years",
+    "price": 38000,
+    "description": "LG fully automatic washing machine."
+  }
+]
