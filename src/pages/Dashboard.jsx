@@ -18,8 +18,8 @@ function Dashboard() {
       });
   }, []);
 
-  // Warranty Status
-  const getStatus = (product) => {
+  // Warranty Calculation & Status
+  const getWarrantyDetails = (product) => {
     const expiry = new Date(product.purchaseDate);
 
     if (
@@ -38,6 +38,12 @@ function Dashboard() {
     const days = Math.ceil(
       (expiry - new Date()) / (1000 * 60 * 60 * 24)
     );
+
+    return { expiry, days };
+  };
+
+  const getStatus = (product) => {
+    const { days } = getWarrantyDetails(product);
 
     if (days < 0) return "Expired";
 
@@ -94,6 +100,124 @@ function Dashboard() {
         new Date(a.purchaseDate)
     )
     .slice(0, 5);
+
+  const productsWithExpiry = products.map((product) => ({
+    ...product,
+    ...getWarrantyDetails(product),
+  }));
+
+  const upcomingExpiringProducts = productsWithExpiry
+    .filter((product) => product.days >= 0 && product.days <= 30)
+    .sort((a, b) => a.expiry - b.expiry);
+
+  const expiredWarrantyProducts = productsWithExpiry
+    .filter((product) => product.days < 0)
+    .sort((a, b) => b.expiry - a.expiry);
+
+  const getExpiryIndicator = (days) => {
+    if (days < 0) {
+      const overdueDays = Math.abs(days);
+      return {
+        borderColor: "#dc3545",
+        daysClass: "text-danger",
+        daysStyle: undefined,
+        daysText: `${overdueDays} ${overdueDays === 1 ? "day" : "days"} overdue`,
+        badge: (
+          <span className="badge rounded-pill bg-danger">
+            Expired
+          </span>
+        ),
+      };
+    }
+
+    if (days <= 7) {
+      return {
+        borderColor: "#dc3545",
+        daysClass: "text-danger",
+        daysStyle: undefined,
+        daysText:
+          days === 0
+            ? "0 days (Today)"
+            : days === 1
+            ? "1 day"
+            : `${days} days`,
+        badge: (
+          <span className="badge rounded-pill bg-danger">
+            <i className="bi bi-exclamation-circle-fill me-1"></i>
+            Urgent (≤ 7 days)
+          </span>
+        ),
+      };
+    }
+
+    return {
+      borderColor: "#fd7e14",
+      daysClass: "",
+      daysStyle: { color: "#d9530f" },
+      daysText: `${days} days`,
+      badge: (
+        <span
+          className="badge rounded-pill"
+          style={{
+            backgroundColor: "#fd7e14",
+            color: "#ffffff",
+          }}
+        >
+          <i className="bi bi-exclamation-triangle-fill me-1"></i>
+          Expiring Soon
+        </span>
+      ),
+    };
+  };
+
+  const renderExpiryTable = (items, statusColumnLabel) => (
+    <div className="table-responsive">
+      <table className="table table-hover align-middle mb-0">
+        <thead className="table-light">
+          <tr>
+            <th>Product Name</th>
+            <th>Warranty Expiry Date</th>
+            <th>Days Remaining</th>
+            <th>{statusColumnLabel}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((product) => {
+            const indicator = getExpiryIndicator(product.days);
+
+            return (
+              <tr key={product.id}>
+                <td
+                  style={{
+                    borderLeft: `4px solid ${indicator.borderColor}`,
+                  }}
+                >
+                  <Link
+                    to={`/products/${product.id}`}
+                    className="fw-semibold text-dark text-decoration-none"
+                  >
+                    {product.name}
+                  </Link>
+                </td>
+                <td className="text-nowrap">
+                  {product.expiry.toLocaleDateString("en-GB")}
+                </td>
+                <td
+                  className={`fw-semibold text-nowrap ${indicator.daysClass}`}
+                  style={indicator.daysStyle}
+                >
+                  {indicator.daysText}
+                </td>
+                <td className="text-nowrap">
+                  {indicator.badge}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
 
   if (loading) {
     return (
@@ -259,6 +383,73 @@ function Dashboard() {
           </div>
 
         </div>
+      </div>
+
+      {/* Upcoming Warranty Expiry */}
+      <div className="card border-0 shadow-sm mb-5">
+
+        <div className="card-body p-4">
+
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+
+            <div>
+              <h4 className="fw-bold mb-1">
+                <i className="bi bi-alarm me-2"></i>
+                Upcoming Warranty Expiry
+              </h4>
+
+              <small className="text-muted">
+                Products expiring within the next 30 days
+              </small>
+            </div>
+
+            <span className="badge bg-dark rounded-pill px-3 py-2">
+              {upcomingExpiringProducts.length} Expiring Soon
+            </span>
+
+          </div>
+
+          {upcomingExpiringProducts.length > 0 ? (
+
+            renderExpiryTable(upcomingExpiringProducts, "Warning")
+
+          ) : (
+
+            <div className="text-center py-4">
+
+              <i className="bi bi-shield-check display-6 text-muted"></i>
+
+              <p className="text-muted mt-2 mb-0">
+                No upcoming warranty expirations.
+              </p>
+
+            </div>
+
+          )}
+
+          {expiredWarrantyProducts.length > 0 && (
+            <>
+              <hr className="my-4" />
+
+              <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+
+                <h5 className="fw-bold text-danger mb-0">
+                  <i className="bi bi-shield-x me-2"></i>
+                  Expired
+                </h5>
+
+                <span className="badge rounded-pill bg-danger-subtle text-danger">
+                  {expiredWarrantyProducts.length} Expired
+                </span>
+
+              </div>
+
+              {renderExpiryTable(expiredWarrantyProducts, "Status")}
+            </>
+          )}
+
+        </div>
+
       </div>
 
       {/* Recent Products */}
